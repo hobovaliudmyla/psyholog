@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Жити в невизначеності</title>
+<meta name="claude:search" content="Інтерактивний маршрут для учнів 5–11 класів про стійкість у часи невизначеності. Учень відповідає на кілька запитань про почуття, опори й підтримку і наприкінці отримує картку «Мій план опори», яку можна скопіювати або сфотографувати. Відповіді нікуди не надсилаються. Схоже на анонімне опитування, але для самодопомоги.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffaf0,#101a2e);--ink:light-dark(#1b2438,#f3efe4);--soft:light-dark(#5b6476,#b9bfcc);--blue:light-dark(#1d3a6e,#0b1528);--sun:#f5b82e;--acc:light-dark(#d9472f,#ff7a5c);--card:light-dark(#ffffff,#18243d);--line:light-dark(#e6dfcf,#2b3956)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-weight:900;line-height:1.1;margin:0 0 .4em}
+button{font:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--blue);color:#fff;padding:28px 16px 4px}
+.hero .in{max-width:1000px;margin:auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center}
+.hero h1{font-size:clamp(32px,6vw,50px)}
+.hero p{color:#dfe6f3;margin:0 0 1em;max-width:34em}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-bottom:24px}
+.duo figure{margin:0;text-align:center}
+.duo img{width:100%;height:auto;display:block;border-radius:22px}
+.duo figcaption{display:inline-block;margin-top:8px;background:var(--sun);color:#1b2438;font-weight:900;font-size:20px;padding:4px 18px;border-radius:999px}
+.prog{display:flex;gap:6px;margin:0 0 22px}
+.prog i{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.22)}
+.prog i.on{background:var(--sun)}
+@media(max-width:720px){.hero .in{grid-template-columns:minmax(0,1fr)}.duo{max-width:420px;margin:auto;width:100%}}
+</style>
+<header class="hero">
+  <div class="in">
+    <div>
+      <div class="prog" id="prog" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <h1>Жити в невизначеності</h1>
+      <p>Це не тест. Тут немає правильних чи неправильних відповідей і немає оцінок. Пройди маршрут разом із Лесем і Софією — і наприкінці отримаєш свій «План опори».</p>
+      <p><b>Твої відповіді нікуди не надсилаються.</b> Їх бачиш тільки ти, на цьому екрані.</p>
+    </div>
+    <div class="duo" role="img" aria-label="Лесь і Софія">
+      <figure><img src="les.webp?v=3" alt="" width="340" height="340"><figcaption>Лесь</figcaption></figure>
+      <figure><img src="sofia.webp?v=2" alt="" width="340" height="340"><figcaption>Софія</figcaption></figure>
+    </div>
+  </div>
+</header>
+
+<style>
+main{max-width:760px;margin:auto;padding:28px 16px 56px}
+.step{display:none}.step.on{display:block}
+.step h2{font-size:clamp(26px,4.5vw,36px)}
+.hint{color:var(--soft);margin:-.2em 0 1.2em}
+.q{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:0 0 16px}
+.q h3{font-size:18px;margin:0 0 4px;font-weight:800}
+.q small{display:block;color:var(--soft);font-size:14px;margin-bottom:12px}
+.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.scale button,.chips button{min-height:44px;border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:14px;cursor:pointer;font-weight:700}
+.scale button[aria-pressed=true],.chips button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#1b2438}
+.ends{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--soft);margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{padding:8px 14px}
+input[type=text],textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{min-height:90px;resize:vertical}
+.echo{margin-top:12px;padding:12px 14px;border-radius:14px;background:light-dark(#fff3cf,#2a2a1c);font-size:15px;display:none}
+.echo.on{display:block}
+.nav{display:flex;gap:12px;justify-content:space-between;margin-top:22px}
+.nav button{min-height:48px;padding:0 22px;border-radius:999px;border:0;font-weight:800;cursor:pointer}
+.go{background:var(--acc);color:#fff}
+.back{background:transparent;color:var(--ink);border:2px solid var(--line)!important}
+</style>
+<main>
+  <section class="step on" data-step="0">
+    <h2>Як мені зараз</h2>
+    <p class="hint">Просто прислухайся до себе. Будь-яке запитання можна пропустити.</p>
+    <div class="q"><h3>Наскільки спокійно тобі загалом останнім часом?</h3>
+      <div class="scale" data-key="calm"></div>
+      <div class="ends"><span>Зовсім неспокійно</span><span>Здебільшого спокійно</span></div></div>
+    <div class="q"><h3>Як часто думки про майбутнє тебе турбують?</h3>
+      <div class="scale" data-key="worry"></div>
+      <div class="ends"><span>Майже ніколи</span><span>Майже щодня</span></div></div>
+    <div class="q"><h3>Що ти частіше відчуваєш, коли не знаєш, що буде далі?</h3>
+      <small>Можна обрати кілька.</small>
+      <div class="chips" data-key="feel"></div>
+      <div class="echo" id="echoFeel"></div></div>
+  </section>
+
+  <section class="step" data-step="1">
+    <h2>Що мене тримає</h2>
+    <p class="hint">Опори бувають зовсім різні — і маленькі теж рахуються.</p>
+    <div class="q"><h3>Що допомагає тобі, коли неспокійно?</h3>
+      <small>Обери все, що про тебе.</small>
+      <div class="chips" data-key="help"></div>
+      <label for="helpOther" style="display:block;margin:12px 0 6px;font-size:15px">Щось інше:</label>
+      <input type="text" id="helpOther" maxlength="80" autocomplete="off"></div>
+    <div class="q"><h3>Одна маленька справа, яку я точно можу зробити сьогодні, — це…</h3>
+      <small>Щось зовсім просте й у твоїх руках. Навіть найдрібніше годиться.</small>
+      <input type="text" id="todo" maxlength="120" autocomplete="off"></div>
+  </section>
+
+  <section class="step" data-step="2">
+    <h2>Опора поруч</h2>
+    <p class="hint">Ми витримуємо не поодинці, а тримаючись одне за одного.</p>
+    <div class="q"><h3>До кого ти можеш звернутися, коли важко?</h3>
+      <small>Можна обрати кілька.</small>
+      <div class="chips" data-key="who"></div>
+      <label for="whoName" style="display:block;margin:12px 0 6px;font-size:15px">Можеш вписати, хто саме (лише для себе):</label>
+      <input type="text" id="whoName" maxlength="80" autocomplete="off"></div>
+    <div class="q"><h3>Наскільки ти знаєш, до кого звернутися, якщо стане зовсім важко?</h3>
+      <div class="scale" data-key="know"></div>
+      <div class="ends"><span>Поки не знаю</span><span>Точно знаю</span></div>
+      <div class="echo" id="echoKnow"></div></div>
+  </section>
+
+  <section class="step" data-step="3" id="final"></section>
+
+  <div class="nav" id="nav">
+    <button class="back" id="back" type="button">Назад</button>
+    <button class="go" id="next" type="button">Далі</button>
+  </div>
+</main>
+
+<style>
+.plan{background:var(--blue);color:#fff;border-radius:24px;padding:24px 20px;margin:0 0 18px}
+.plan h2{color:var(--sun)}
+.plan .row{border-top:1px solid rgba(255,255,255,.18);padding:12px 0}
+.plan .row b{display:block;color:var(--sun);font-size:15px;margin-bottom:2px}
+.plan p{margin:0}
+.sos{border:2px solid var(--acc);border-radius:18px;padding:16px 18px;margin:0 0 18px}
+.sos b{color:var(--acc)}
+.tools{display:flex;flex-wrap:wrap;gap:10px}
+.tools button{min-height:46px;padding:0 20px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;cursor:pointer}
+.note{font-size:14px;color:var(--soft);margin-top:12px}
+</style>
+
+<script>
+{
+const S = {
+  feel: ["Тривогу","Втому","Роздратування","Байдужість","Розгубленість","Надію","Спокій"],
+  help: ["Розмова з рідними","Друзі","Музика","Рух, спорт, прогулянка","Сон і відпочинок","Домашній улюбленець","Творчість","Ігри","Природа, свіже повітря","Віра, молитва","Звичні щоденні справи","Побути наодинці в тиші"],
+  who: ["Мама або тато","Інші рідні","Друг або подруга","Учитель, якому довіряю","Шкільний психолог","Поки не знаю, до кого"]
+};
+const ECHO = {
+  "Тривогу":"Тривога — це сигнал тіла «будь уважним». Вона не означає, що з тобою щось не так.",
+  "Втому":"Втома від постійної непевності — звична реакція. Відпочинок теж є справою.",
+  "Роздратування":"Роздратування часто приходить, коли сил мало. Це можна помітити й не сварити себе.",
+  "Байдужість":"Інколи почуття «вимикаються», щоб ми трохи перепочили. Так теж буває.",
+  "Розгубленість":"Коли не знаєш, що буде далі, розгубитися — нормально. Допомагає один маленький крок.",
+  "Надію":"Надія — сильна опора. Варто помітити, що саме її підтримує.",
+  "Спокій":"Добре, що є моменти спокою. Їх можна запам'ятати, щоб повертатися до них."
+};
+let st = {step:0, calm:0, worry:0, know:0, feel:[], help:[], who:[], helpOther:"", todo:"", whoName:""};
+const $ = id => document.getElementById(id);
+const esc = t => String(t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function drawControls(){
+  document.querySelectorAll(".scale").forEach(el => {
+    const k = el.dataset.key;
+    el.innerHTML = [1,2,3,4,5].map(n => `<button type="button" data-v="${n}" aria-pressed="${st[k]===n}" aria-label="${n} з 5">${n}</button>`).join("");
+  });
+  document.querySelectorAll(".chips").forEach(el => {
+    const k = el.dataset.key;
+    el.innerHTML = S[k].map(t => `<button type="button" data-v="${esc(t)}" aria-pressed="${st[k].includes(t)}">${esc(t)}</button>`).join("");
+  });
+  ["helpOther","todo","whoName"].forEach(id => { $(id).value = st[id]; });
+  echoes();
+}
+
+function echoes(){
+  const f = st.feel.filter(x => ECHO[x]);
+  const ef = $("echoFeel");
+  ef.classList.toggle("on", f.length > 0);
+  ef.textContent = f.length ? ECHO[f[f.length-1]] : "";
+  const ek = $("echoKnow");
+  const unsure = (st.know && st.know <= 2) || st.who.includes("Поки не знаю, до кого");
+  ek.classList.toggle("on", !!unsure);
+  ek.textContent = unsure ? "Це нормально — не знати одразу. Шкільний психолог саме для цього: до нього можна прийти з будь-яким питанням. Або подзвони на дитячу лінію 116 111 — безкоштовно." : "";
+}
+
+function list(a, extra){
+  const all = a.filter(x => x !== "Поки не знаю, до кого");
+  if (extra && extra.trim()) all.push(extra.trim());
+  return all.length ? all.map(esc).join(", ") : "";
+}
+
+function drawFinal(){
+  const feel = list(st.feel);
+  const help = list(st.help, st.helpOther);
+  const who = list(st.who, st.whoName);
+  const todo = st.todo.trim();
+  const rows = [
+    feel && ["Що я відчуваю — і це нормально", feel],
+    help && ["Що мене тримає", help],
+    todo && ["Мій маленький крок сьогодні", esc(todo)],
+    ["До кого я можу звернутися", who || "Шкільний психолог — з будь-яким питанням. Можна почати з нього."]
+  ].filter(Boolean);
+  $("final").innerHTML = `
+    <div class="plan" id="planCard">
+      <h2>Мій план опори</h2>
+      ${rows.map(r => `<div class="row"><b>${r[0]}</b><p>${r[1]}</p></div>`).join("")}
+      <div class="row"><b>Пам'ятаю</b><p>Те, що я відчуваю, важливе — і я не сам (-а). Навіть коли завтра невідоме, поряд є люди, які мене тримають.</p></div>
+    </div>
+    <div class="sos"><b>Якщо стало зовсім важко</b> — скажи дорослому, якому довіряєш, або подзвони на Національну дитячу гарячу лінію <b>116 111</b> (безкоштовно). Якщо є небезпека для життя — <b>112</b>.</div>
+    <div class="tools">
+      <button type="button" id="copy">Скопіювати план</button>
+      <button type="button" id="again">Пройти ще раз</button>
+    </div>
+    <p class="note" id="copyNote">Збережи план: скопіюй текст або зроби знімок екрана. Сторінка нічого не запам'ятовує і нікуди не надсилає.</p>`;
+}
+
+function planText(){
+  const card = $("planCard");
+  return [...card.querySelectorAll(".row")].map(r => r.querySelector("b").textContent + ": " + r.querySelector("p").textContent).join("\n") + "\n\nЯкщо стало зовсім важко: дитяча лінія 116 111, небезпека для життя — 112.";
+}
+
+function show(){
+  document.querySelectorAll(".step").forEach(s => s.classList.toggle("on", +s.dataset.step === st.step));
+  document.querySelectorAll("#prog i").forEach((i, n) => i.classList.toggle("on", n <= st.step));
+  $("back").style.visibility = st.step === 0 ? "hidden" : "visible";
+  $("nav").style.display = st.step === 3 ? "none" : "flex";
+  $("next").textContent = st.step === 2 ? "Мій план опори" : "Далі";
+  if (st.step === 3) drawFinal();
+}
+
+function save(){ window.claude?.hot?.snapshot(() => st); }
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  const box = b.parentElement;
+  if (box.classList.contains("scale")) {
+    const k = box.dataset.key, v = +b.dataset.v;
+    st[k] = st[k] === v ? 0 : v;
+    box.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", st[k] === +x.dataset.v));
+    echoes(); save(); return;
+  }
+  if (box.classList.contains("chips")) {
+    const k = box.dataset.key, v = b.textContent;
+    st[k] = st[k].includes(v) ? st[k].filter(x => x !== v) : [...st[k], v];
+    b.setAttribute("aria-pressed", st[k].includes(v));
+    echoes(); save(); return;
+  }
+  if (b.id === "next") { st.step = Math.min(3, st.step + 1); show(); save(); scrollTo({top:0, behavior:"smooth"}); }
+  if (b.id === "back") { st.step = Math.max(0, st.step - 1); show(); save(); }
+  if (b.id === "again") { st = {step:0, calm:0, worry:0, know:0, feel:[], help:[], who:[], helpOther:"", todo:"", whoName:""}; drawControls(); show(); save(); scrollTo({top:0}); }
+  if (b.id === "copy") {
+    const note = $("copyNote");
+    navigator.clipboard.writeText(planText())
+      .then(() => { note.textContent = "Скопійовано. Можеш вставити в нотатки на телефоні."; })
+      .catch(() => { note.textContent = "Не вийшло скопіювати — зроби, будь ласка, знімок екрана."; });
+  }
+});
+
+["helpOther","todo","whoName"].forEach(id => $(id).addEventListener("input", e => { st[id] = e.target.value; save(); }));
+
+function start(d){
+  if (d && typeof d.step === "number") st = Object.assign(st, d);
+  drawControls(); show();
+}
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
