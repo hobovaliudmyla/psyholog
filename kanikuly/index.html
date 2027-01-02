@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Канікули — а я на зв'язку</title>
+<meta name="description" content="Сторінка-контакт шкільного психолога на канікули: для учнів і для батьків. Психолог вписує свої дані й отримує два посилання.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--vi:#5b4b8a;--vi2:#efeaf7;--gr:#e7f4ef;--cr:#fdf6e3;--rd:#fbe9e7;--rdt:#a8321f;--ye:#fff1c7;--ink:#2a2438;--soft:#6b6478;--line:#e4ddef;--bg:#f7f4fb}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Lato,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.12;margin:0}
+a{color:var(--vi)}
+button,input{font:inherit}
+:focus-visible{outline:3px solid #f0b429;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--vi);color:#fff;padding:26px 16px}
+.top .in{max-width:1180px;margin:auto}
+.top h1{font-size:clamp(28px,4.6vw,44px);font-weight:900}
+.top p{margin:.5em 0 0;color:#e6e0f3;max-width:46em}
+.wrap{max-width:1180px;margin:auto;padding:22px 16px 60px;display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}
+.panel h2{font-size:20px;margin-bottom:4px;color:var(--vi)}
+.panel .sub{color:var(--soft);font-size:14px;margin:0 0 14px}
+label{display:block;font-weight:700;font-size:15px;margin:12px 0 4px}
+label small{font-weight:400;color:var(--soft)}
+input[type=text],input[type=email]{width:100%;font-size:16px;padding:11px 12px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:999px;border:0;font-weight:900;cursor:pointer;background:var(--vi);color:#fff;text-decoration:none}
+.btn.ghost{background:#fff;color:var(--vi);border:2px solid var(--vi)}
+.links{display:none;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.links.on{display:block}
+.lk{margin:0 0 14px}
+.lk b{display:block;font-size:15px;margin-bottom:6px}
+.lk .row{display:flex;gap:8px;flex-wrap:wrap}
+.lk input{flex:1 1 180px;font-size:14px;padding:9px 10px;border:2px solid var(--line);border-radius:10px;color:var(--soft)}
+.lk .btn{min-height:42px;padding:0 14px;font-size:15px}
+.note{font-size:14px;color:var(--soft);margin:10px 0 0}
+.seg{display:inline-flex;background:#fff;border:2px solid var(--line);border-radius:999px;padding:3px;margin-bottom:12px}
+.seg button{border:0;background:transparent;border-radius:999px;min-height:40px;padding:0 18px;font-weight:900;color:var(--soft);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--vi);color:#fff}
+</style>
+
+<header class="top" id="edTop">
+  <div class="in">
+    <h1>Канікули — а я на зв'язку</h1>
+    <p>Сторінка-контакт для ваших учнів і батьків. Впишіть свої дані й отримаєте два посилання: окремо для дітей і окремо для батьків. Дані нікуди не надсилаються: вони зберігаються лише в самому посиланні.</p>
+  </div>
+</header>
+
+<div class="wrap" id="editor">
+  <form class="panel" id="form" autocomplete="off">
+    <h2>Ваші дані</h2>
+    <p class="sub">Усі поля можна лишити порожніми, тоді цей рядок не з'явиться на сторінці.</p>
+    <label for="name">Ім'я психолога</label>
+    <input type="text" id="name" maxlength="80">
+    <label for="school">Заклад освіти <small>(необов'язково)</small></label>
+    <input type="text" id="school" maxlength="100">
+    <label for="room">Кабінет</label>
+    <input type="text" id="room" maxlength="20">
+    <label for="email">Пошта</label>
+    <input type="email" id="email" maxlength="80">
+    <label for="msg">Месенджер <small>(напр. Telegram @imya або Viber 0XX XXX XX XX)</small></label>
+    <input type="text" id="msg" maxlength="80">
+    <label for="reply">Коли відповідаю на канікулах</label>
+    <input type="text" id="reply" maxlength="80">
+    <label for="kidsHours">Учням після канікул, без запису</label>
+    <input type="text" id="kidsHours" maxlength="80">
+    <label for="parHours">Батькам після канікул, за записом</label>
+    <input type="text" id="parHours" maxlength="80">
+    <p style="margin:18px 0 0;display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn" type="submit">Отримати посилання</button>
+      <button class="btn ghost" type="button" id="print">Надрукувати плакат</button>
+    </p>
+    <div class="links" id="links">
+      <div class="lk"><b>Посилання для учнів</b><div class="row"><input type="text" id="linkU" readonly aria-label="Посилання для учнів"><button class="btn" type="button" data-copy="linkU">Копіювати</button><a class="btn ghost" id="openU" target="_blank" rel="noopener">Відкрити</a></div></div>
+      <div class="lk"><b>Посилання для батьків</b><div class="row"><input type="text" id="linkB" readonly aria-label="Посилання для батьків"><button class="btn" type="button" data-copy="linkB">Копіювати</button><a class="btn ghost" id="openB" target="_blank" rel="noopener">Відкрити</a></div></div>
+      <p class="note" id="copyNote">Вставте посилання в класний чат або в повідомлення батькам. Змінили дані — натисніть «Отримати посилання» ще раз.</p>
+    </div>
+  </form>
+
+  <section>
+    <div class="seg" role="group" aria-label="Версія сторінки">
+      <button type="button" data-aud="u" aria-pressed="true">Учням</button>
+      <button type="button" data-aud="b" aria-pressed="false">Батькам</button>
+    </div>
+    <div id="preview"></div>
+  </section>
+</div>
+
+<style>
+.card{background:#fff;border-radius:22px;overflow:hidden;border:1px solid var(--line);max-width:760px}
+.chead{background:var(--vi);color:#fff;text-align:center;padding:24px 18px 16px}
+.chead h2{font-size:clamp(28px,5vw,40px);font-weight:900}
+.chead small{display:block;margin-top:6px;color:#ddd5ee;font-size:14px}
+.cintro{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;align-items:center;padding:18px 20px 4px}
+.cintro img{width:100%;height:auto;border-radius:12px;display:block}
+.cintro p{font-style:italic;margin:0;font-size:18px}
+@media(max-width:520px){.cintro{grid-template-columns:96px minmax(0,1fr)}.cintro p{font-size:16px}}
+.cbody{padding:6px 20px 20px}
+.cbody h3{color:var(--vi);font-size:19px;margin:18px 0 8px}
+.rows{display:grid;gap:6px}
+.r{display:grid;grid-template-columns:170px minmax(0,1fr);gap:6px}
+.r>div{padding:10px 12px;border-radius:8px}
+.r .k{font-weight:900;color:var(--vi);display:flex;gap:8px;align-items:center}
+.c1 .k,.c1 .v{background:var(--vi2)}.c2 .k,.c2 .v{background:var(--gr)}
+.hl .k,.hl .v{background:var(--cr)}.hl .k{color:var(--ink);font-size:20px}
+.hl .k a{color:inherit;text-decoration:none}
+.hl.red .k,.hl.red .v{background:var(--rd)}.hl.red .k{color:var(--rdt)}
+.v a{font-weight:700}
+@media(max-width:520px){.r{grid-template-columns:minmax(0,1fr)}.r>div{border-radius:8px}.r .k{padding-bottom:2px}.r .v{padding-top:2px;margin-top:-6px}}
+.brave{background:var(--ye);text-align:center;font-weight:900;color:var(--vi);font-size:21px;padding:14px;border-radius:8px;margin-top:16px}
+.cfoot{text-align:center;font-size:14px;color:var(--soft);margin-top:12px}
+.cfoot b{color:var(--ink)}
+.blank{color:#b3abc2;letter-spacing:1px}
+</style>
+
+<div id="viewer" hidden>
+  <div style="max-width:760px;margin:auto;padding:16px 12px 40px">
+    <div id="vcard"></div>
+    <p class="cfoot" id="vswitch"></p>
+    <p class="cfoot"><a href="./">Я психолог — хочу таку сторінку для себе</a></p>
+  </div>
+</div>
+
+<style>
+@media print{
+  body{background:#fff}
+  #edTop,.panel,.seg,#viewer .cfoot{display:none!important}
+  .wrap{display:block;padding:0}
+  .card{border:0;max-width:none}
+  .r .k a,.v a{color:inherit;text-decoration:none}
+}
+</style>
+
+<script>
+{
+const FIELDS = ["name","school","room","email","msg","reply","kidsHours","parHours"];
+const $ = id => document.getElementById(id);
+const esc = t => String(t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const BLANK = '<span class="blank">________</span>';
+
+const TEXT = {
+  u: {
+    title: "Канікули —<br>а я на зв'язку", who: "Учням", img: "uchni.webp",
+    intro: "Канікули — це відпочинок. Але якщо стане важко, сумно чи страшно, тобі є куди написати й подзвонити.",
+    talkK: "Поговорити", talk: "Телефоном чи відеозв'язком — напиши, коли зручно.",
+    after: d => `Кабінет ${val(d.room)}, без запису: ${val(d.kidsHours)}.`,
+    l112: "Якщо є небезпека для життя — дзвони одразу. Поліція — <a href=\"tel:102\">102</a>.",
+    brave: "Попросити про допомогу — це сміливо.",
+    conf: "Що ти розкажеш, лишиться між нами. Виняток — коли твоєму життю чи здоров'ю щось загрожує."
+  },
+  b: {
+    title: "Психолог на зв'язку<br>і на канікулах", who: "Батькам", img: "batky.webp",
+    intro: "Якщо на канікулах помітите, що дитині важко, звертайтеся — не чекайте кінця канікул.",
+    talkK: "Консультація онлайн", talk: "Телефоном чи відеозв'язком, за домовленістю.",
+    after: d => `Кабінет ${val(d.room)}, за записом: ${val(d.parHours)}.`,
+    l112: "Небезпека для життя дитини — телефонуйте одразу. Поліція — <a href=\"tel:102\">102</a>.",
+    brave: "Ви не мусите справлятися самі.",
+    conf: "Звернення конфіденційне: про нього не дізнаються без вашої згоди, крім випадків, передбачених законом."
+  }
+};
+
+let preview = true;   /* in the editor, empty fields show blanks; on the shared page they are hidden */
+const val = t => t && t.trim() ? esc(t.trim()) : (preview ? BLANK : "—");
+
+function msgLink(m){
+  const t = m.trim();
+  const at = t.match(/@([A-Za-z0-9_]{4,32})\b/);
+  if (at) return `<a href="https://t.me/${at[1]}" target="_blank" rel="noopener">${esc(t)}</a>`;
+  if (/^https?:\/\//i.test(t)) return `<a href="${esc(t)}" target="_blank" rel="noopener">${esc(t)}</a>`;
+  return esc(t);
+}
+
+function writeLine(d){
+  const parts = [];
+  if (d.email && d.email.trim()) parts.push(`Пошта <a href="mailto:${esc(d.email.trim())}">${esc(d.email.trim())}</a>`);
+  else if (preview) parts.push("Пошта " + BLANK);
+  if (d.msg && d.msg.trim()) parts.push(msgLink(d.msg));
+  else if (preview) parts.push("месенджер " + BLANK);
+  let s = parts.join(" · ");
+  if (d.reply && d.reply.trim()) s += (s ? " · " : "") + "відповідаю " + esc(d.reply.trim());
+  else if (preview) s += " · відповідаю " + BLANK;
+  return s;
+}
+
+function card(d, a){
+  const T = TEXT[a];
+  const tel = n => `<a href="tel:${n.replace(/\s/g,"")}">${n}</a>`;
+  const w = writeLine(d);
+  const hasAfter = preview || (d.room && d.room.trim()) || ((a === "u" ? d.kidsHours : d.parHours) || "").trim();
+  const foot = [
+    (d.name && d.name.trim()) ? `Практичний психолог: <b>${esc(d.name.trim())}</b>` : (preview ? "Практичний психолог: " + BLANK : ""),
+    (d.room && d.room.trim()) ? `кабінет ${esc(d.room.trim())}` : (preview ? "кабінет " + BLANK : ""),
+    (d.school && d.school.trim()) ? esc(d.school.trim()) : ""
+  ].filter(Boolean).join(" · ");
+  return `<article class="card">
+    <div class="chead"><h2>${T.title}</h2><small>${T.who}</small></div>
+    <div class="cintro"><img src="${T.img}" alt="" width="400" height="400"><p>${T.intro}</p></div>
+    <div class="cbody">
+      <h3>Як звернутися до психолога</h3>
+      <div class="rows">
+        ${w ? `<div class="r c1"><div class="k">✉️ Написати</div><div class="v">${w}</div></div>` : ""}
+        <div class="r c2"><div class="k">📞 ${T.talkK}</div><div class="v">${T.talk}</div></div>
+        ${hasAfter ? `<div class="r c1"><div class="k">🏫 Після канікул</div><div class="v">${T.after(d)}</div></div>` : ""}
+      </div>
+      <h3>Лінії підтримки</h3>
+      <div class="rows">
+        <div class="r hl"><div class="k">${tel("116 111")}</div><div class="v">Для дітей і молоді («Ла Страда»). З будь-якого телефона — ${tel("0 800 500 225")}. Анонімно.</div></div>
+        <div class="r hl"><div class="k">${tel("7333")}</div><div class="v">Lifeline Ukraine — коли дуже важко на душі. Цілодобово.</div></div>
+        <div class="r hl"><div class="k">${tel("116 123")}</div><div class="v">Якщо вдома насильство: «Ла Страда» (або ${tel("0 800 500 335")}) чи урядова лінія ${tel("1547")}. Цілодобово.</div></div>
+        <div class="r hl red"><div class="k">${tel("112")}</div><div class="v">${T.l112}</div></div>
+      </div>
+      <div class="brave">${T.brave}</div>
+      ${foot ? `<p class="cfoot">${foot}</p>` : ""}
+      <p class="cfoot">${T.conf}</p>
+    </div>
+  </article>`;
+}
+
+/* data <-> link: UTF-8 JSON in base64url, kept in the part after #, which browsers never send to the server */
+function pack(d){
+  const clean = {};
+  FIELDS.forEach(f => { if (d[f] && d[f].trim()) clean[f] = d[f].trim(); });
+  const bytes = new TextEncoder().encode(JSON.stringify(clean));
+  let s = ""; bytes.forEach(b => s += String.fromCharCode(b));
+  return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+}
+function unpack(p){
+  try {
+    const s = atob(p.replace(/-/g,"+").replace(/_/g,"/"));
+    return JSON.parse(new TextDecoder().decode(Uint8Array.from(s, c => c.charCodeAt(0))));
+  } catch (e) { return null; }
+}
+
+const base = location.origin + location.pathname;
+let aud = "u";
+
+function readForm(){ const d = {}; FIELDS.forEach(f => d[f] = $(f).value); return d; }
+function drawPreview(){ preview = true; $("preview").innerHTML = card(readForm(), aud); }
+
+function showViewer(d, a){
+  preview = false;
+  document.title = a === "u" ? "Канікули — а я на зв'язку" : "Психолог на зв'язку і на канікулах";
+  $("edTop").hidden = true; $("editor").hidden = true; $("viewer").hidden = false;
+  $("edTop").style.display = "none"; $("editor").style.display = "none";
+  $("vcard").innerHTML = card(d, a);
+  const other = a === "u" ? "b" : "u";
+  $("vswitch").innerHTML = `<a href="#${other}=${location.hash.slice(3)}">${a === "u" ? "Версія для батьків" : "Версія для учнів"}</a>`;
+}
+
+function route(){
+  const m = location.hash.match(/^#([ub])=(.+)$/);
+  const d = m && unpack(m[2]);
+  if (d) { showViewer(d, m[1]); return; }
+  preview = true;
+  $("viewer").hidden = true; $("edTop").style.display = ""; $("editor").style.display = "";
+  drawPreview();
+}
+
+/* the editor remembers the psychologist's own data in this browser only */
+try { const saved = JSON.parse(localStorage.getItem("kanikuly-dani") || "{}"); FIELDS.forEach(f => { if (saved[f]) $(f).value = saved[f]; }); } catch (e) {}
+
+$("form").addEventListener("input", () => {
+  drawPreview();
+  try { localStorage.setItem("kanikuly-dani", JSON.stringify(readForm())); } catch (e) {}
+});
+$("form").addEventListener("submit", e => {
+  e.preventDefault();
+  const p = pack(readForm());
+  const u = `${base}#u=${p}`, b = `${base}#b=${p}`;
+  $("linkU").value = u; $("openU").href = u;
+  $("linkB").value = b; $("openB").href = b;
+  $("links").classList.add("on");
+});
+document.querySelectorAll("[data-copy]").forEach(btn => btn.addEventListener("click", () => {
+  const inp = $(btn.dataset.copy);
+  const done = () => { $("copyNote").textContent = "Скопійовано. Вставте посилання в класний чат або в повідомлення батькам."; };
+  if (navigator.clipboard) navigator.clipboard.writeText(inp.value).then(done).catch(() => { inp.select(); document.execCommand("copy"); done(); });
+  else { inp.select(); document.execCommand("copy"); done(); }
+}));
+document.querySelectorAll("[data-aud]").forEach(btn => btn.addEventListener("click", () => {
+  aud = btn.dataset.aud;
+  document.querySelectorAll("[data-aud]").forEach(x => x.setAttribute("aria-pressed", x === btn));
+  drawPreview();
+}));
+$("print").addEventListener("click", () => window.print());
+addEventListener("hashchange", route);
+route();
+}
+</script>
+</body>
+</html>
